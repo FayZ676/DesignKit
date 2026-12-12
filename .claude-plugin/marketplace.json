@@ -1,0 +1,17 @@
+{
+  "name": "designkit",
+  "owner": {
+    "name": "FayZ676"
+  },
+  "plugins": [
+    {
+      "name": "designkit",
+      "source": "./plugin",
+      "description": "Build iOS UI with DesignKit: use its components, and tell an app's job from a DesignKit gap.",
+      "author": {
+        "name": "FayZ676"
+      }
+    }
+  ],
+  "description": "DesignKit: the UI rules of an iOS app, as code."
+}

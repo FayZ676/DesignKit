@@ -1,0 +1,38 @@
+name: Gap
+description: An app needs a UI pattern DesignKit doesn't have, or one whose DesignKit version doesn't fit.
+title: "Gap: "
+labels: [gap]
+body:
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern
+      description: What the user sees, in a few words.
+      placeholder: Segmented picker with icons
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where it's needed
+      description: Each app and screen that needs it. A second app wanting it is what makes it a gap.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why DesignKit doesn't cover it
+      description: Missing entirely, or which component comes closest and why it doesn't fit.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API
+      description: How a screen would use it.
+      render: swift
+  - type: textarea
+    id: stopgap
+    attributes:
+      label: Stopgap
+      description: Where the app's stopgap is, marked with designKitGap.

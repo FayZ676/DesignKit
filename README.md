@@ -39,6 +39,33 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 
 Components use the environment's tint (`.tint(...)` at the app's root) as the accent.
 
+## Whose job is it: the app's, or a DesignKit gap?
+
+Before building any UI, ask: **would a second app want exactly this?** No: it's the app's, built from DesignKit's tokens and components. Yes: it's a **gap** in DesignKit. File it with the [Gap issue template](https://github.com/FayZ676/DesignKit/issues/new?template=gap.yml), build a stopgap in the app, and mark it:
+
+```swift
+IconSegments(selection: $kind)
+    .designKitGap("Segmented picker with icons", issue: "https://github.com/FayZ676/DesignKit/issues/3")
+```
+
+The marker changes nothing on screen, logs the gap once in debug builds, and is one search away when a DesignKit version fills it. Never restyle a DesignKit component from outside: if it doesn't fit, that's a gap. The full rule is on `DesignKit` in `DesignKit.swift`.
+
+## For AI agents
+
+Agents follow [AGENTS.md](AGENTS.md). For Claude Code, install the skill, which makes Claude apply the rules whenever it touches UI in an app that uses DesignKit:
+
+```
+/plugin install designkit --marketplace FayZ676/DesignKit
+```
+
+And add to the app's `CLAUDE.md` or `AGENTS.md`:
+
+```markdown
+UI comes from DesignKit. Before building any UI, follow DesignKit's AGENTS.md
+(https://github.com/FayZ676/DesignKit/blob/main/AGENTS.md): use its components, and file a gap
+(marked `designKitGap`) for anything a second app would want that DesignKit lacks.
+```
+
 ## Add it to an app
 
 Swift Package Manager: `https://github.com/FayZ676/DesignKit`, from the latest version tag.
@@ -59,6 +86,24 @@ Then export it once, so every file sees it without its own import:
 ```
 
 An app's own sizes extend `Measure`; its server's errors conform to `ProblemCoded` for their codes.
+
+## Lint an app
+
+`swiftlint/designkit.yml` enforces the rules that a pattern can check (raw `DisclosureGroup`, `Stepper`, `navigationTitle`, `glassEffect`, raw gaps…), each message naming what to use instead. Run it from a build phase before compiling, reading the config from the checkout the build uses, so the rules match the pinned version (XcodeGen):
+
+```yaml
+preBuildScripts:
+  - name: DesignKit lint
+    basedOnDependencyAnalysis: false
+    script: |
+      export PATH="/opt/homebrew/bin:$PATH"
+      DK="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/DesignKit"
+      [ -d "$DK" ] || DK="$SRCROOT/../DesignKit"
+      cd "$SRCROOT"
+      swiftlint lint --quiet --config "$DK/swiftlint/designkit.yml" --config .swiftlint.yml --baseline swiftlint-baseline.json
+```
+
+with `ENABLE_USER_SCRIPT_SANDBOXING: NO` on the target. The app's `.swiftlint.yml` lists its folders (`included:`) and any rules of its own. For an existing app, write a baseline of today's violations once (`--write-baseline swiftlint-baseline.json`) and only ever shrink it.
 
 ## Edit it alongside an app
 

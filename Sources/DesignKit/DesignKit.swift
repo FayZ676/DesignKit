@@ -9,6 +9,22 @@
 /// 2. A SwiftUI style (`ButtonStyle`, `LabelStyle`…), so plain SwiftUI code picks it up.
 /// 3. A component here, where no style fits.
 ///
+/// **Whose job is it: the app's, or a DesignKit gap?** Decide before building any UI:
+///
+/// | Situation | Owner | Do |
+/// |---|---|---|
+/// | DesignKit has the pattern and it fits | app | Use it as it is. |
+/// | It shows the app's own data or meaning (an exercise's line, a person's avatar) | app | Compose it in the app from DesignKit's tokens and components. |
+/// | A one-off look no other app would want | app | Build it in the app, from `Measure` and DesignKit's pieces only. |
+/// | DesignKit has the pattern, but it doesn't fit | **gap** | Don't restyle it locally. File a gap. |
+/// | A generic pattern DesignKit lacks (a segmented picker, an empty state) | **gap** | File a gap; build a stopgap marked `designKitGap`. |
+///
+/// The test: **would a second app want exactly this?** Yes means gap. Never patch a component from
+/// outside (padding, colours or fonts layered on to change its look): either it's wrong (a gap) or
+/// the need is the app's own (a view of the app's, composed). A gap is filed on DesignKit's repo
+/// with its Gap issue template, then marked in code with `designKitGap(_:issue:)` until a version
+/// fills it. A pattern moves into DesignKit once two places need it.
+///
 /// Rules that belong to no one component:
 /// - **One meaning per control.** A control means one thing everywhere. Never reuse a control's
 ///   look or words (Easy/Good/Hard, say) for an unrelated choice; a new setting gets its own UI.
@@ -21,5 +37,5 @@
 ///   do it themselves.
 public enum DesignKit {
     /// Bumped with every change to a rule or a component; see CHANGELOG.md.
-    public static let version = "1.0.0"
+    public static let version = "1.1.0"
 }

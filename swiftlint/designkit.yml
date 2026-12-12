@@ -1,0 +1,49 @@
+# DesignKit's rules, enforced. An app lints its own sources with this config plus its own
+# (see README: "Lint an app"). Each message says what to use instead. A real need DesignKit can't
+# meet is a gap (see DesignKit.swift), not a reason to break a rule: file it, and silence the line
+# with `// swiftlint:disable:next <rule>` next to the stopgap's `designKitGap`.
+only_rules:
+  - custom_rules
+custom_rules:
+  designkit_dropdown:
+    name: "Dropdown"
+    regex: '\bDisclosureGroup\s*[({]'
+    message: "Use DesignKit's Dropdown: every drop-down shows the arrow and taps."
+    severity: error
+  designkit_stepper:
+    name: "CountStepper"
+    regex: '\bStepper\s*\('
+    message: "Use DesignKit's CountStepper: one kind of − and +."
+    severity: error
+  designkit_top_bar:
+    name: "topBar"
+    regex: '\.navigationTitle\s*\('
+    message: "Use DesignKit's .topBar(_:): every top bar looks alike."
+    severity: error
+  designkit_glass:
+    name: "glass"
+    regex: '\.glassEffect\s*\('
+    message: "Use DesignKit's .glass(in:): it keeps the pre-iOS 26 fallback in one place."
+    severity: error
+  designkit_chevron:
+    name: "OpenChevron"
+    regex: 'Image\(systemName:\s*"chevron\.(right|forward)"\)'
+    message: "Use DesignKit's OpenChevron (or CardRow): one chevron everywhere."
+    severity: error
+  designkit_haptics:
+    name: "Haptics"
+    regex: '\b(UIImpactFeedbackGenerator|UISelectionFeedbackGenerator|UINotificationFeedbackGenerator)\b|\.sensoryFeedback\s*\('
+    message: "Use DesignKit's Haptics: they play even with System Haptics off."
+    severity: error
+  designkit_error_text:
+    name: "ProblemText"
+    regex: '\.localizedDescription\b'
+    message: "Show errors as a Problem with ProblemText, never an error's own text."
+    severity: error
+  designkit_spacing:
+    name: "Measure"
+    # 7pt and up: a gap between things. Smaller nudges inside one element (a name 2pt over its
+    # subtitle) are the element's own detail.
+    regex: '(\.padding\((\.\w+\s*,\s*)?|spacing:\s*)([7-9]|[1-9][0-9]+)(\.[0-9]+)?\s*[),]'
+    message: "Use DesignKit's Measure for gaps between things (tight, near, apart, inset), never a raw number."
+    severity: error
