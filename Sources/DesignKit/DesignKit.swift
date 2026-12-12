@@ -37,5 +37,5 @@
 ///   do it themselves.
 public enum DesignKit {
     /// Bumped with every change to a rule or a component; see CHANGELOG.md.
-    public static let version = "1.1.0"
+    public static let version = "1.1.1"
 }

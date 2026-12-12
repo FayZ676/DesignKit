@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Every drop-down in the app: Apple's disclosure group, so it always shows the arrow, with a tap
 /// you feel as it opens or closes. Never a button that reveals a row, never a hand-made arrow.
-/// Use it to fold a card's secondary detail behind a one-line summary (its label).
+/// Use it to fold a card's secondary detail: collapsed by default, its label one line with a short
+/// summary at the right ("1 of 3 done"), so a closed one reads as closed at a glance.
 public struct Dropdown<Label: View, Content: View>: View {
     @Binding var isExpanded: Bool
     let content: Content

@@ -1,6 +1,6 @@
 {
   "name": "designkit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Build iOS UI with DesignKit: use its components, and tell an app's job from a DesignKit gap.",
   "repository": "https://github.com/FayZ676/DesignKit",
   "author": {

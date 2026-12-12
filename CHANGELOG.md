@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- `Dropdown`: starts collapsed, with a one-line summary at the right of its label.
+
 ## 1.1.0
 
 - Gaps: the rule for telling an app's job from a gap in DesignKit (on `DesignKit`), the `designKitGap(_:issue:)` marker for an app's stopgap, and a Gap issue template.
