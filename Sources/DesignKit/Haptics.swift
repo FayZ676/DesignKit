@@ -6,8 +6,20 @@ import CoreHaptics
 /// or that setting, and stay off the app's audio session (`playsHapticsOnly`), so they don't touch
 /// the app's sounds or the music.
 ///
-/// Every button press gets `tap()`. `GlassButtonStyle` buttons tap by themselves; system buttons
-/// (toolbars, alerts, menus, swipe actions) call it first thing in their action.
+/// Everything you tap knocks, and knocks once. Each kind of control has one way to do it, so none
+/// is left to memory:
+///
+/// | Control | How it knocks |
+/// |---|---|
+/// | A glass button (`.round`, `.capsule`) | By itself, on press |
+/// | Any other button on our screens (a row, an avatar, a link) | `.buttonStyle(.tap())`, never `.plain` or `.borderless` (the lint stops them) |
+/// | A Menu's label | `.tapsWhenOpened()` |
+/// | A button iOS draws (toolbar, menu item, alert, confirmation, context menu) | `Haptics.tap()` first thing in its action |
+/// | A Picker or Toggle | `.selectionHaptic(on:)` |
+/// | DesignKit's own controls (`CardButton`, `ShowAllLine`, `Dropdown`, `CountStepper`) | By themselves |
+/// | A link pushing a screen | The stack, on the push (`.tap(knocks: false)` if the link needs a style): a gesture on the link would take the row's tap |
+///
+/// Never both: a glass or `.tap` button doesn't call `tap()` in its action too.
 @MainActor
 public enum Haptics {
     /// A button press, a push: a light, soft knock.

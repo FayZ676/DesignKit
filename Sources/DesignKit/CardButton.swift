@@ -72,13 +72,10 @@ public struct CardButton: View {
     }
 
     public var body: some View {
-        Button {
-            Haptics.tap()
-            action()
-        } label: {
+        Button(action: action) {
             CardPill(label: label, symbol: symbol)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.tap())
         .cardAccessory()
     }
 }

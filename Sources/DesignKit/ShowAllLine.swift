@@ -31,7 +31,6 @@ public struct ShowAllLine: View {
 
     public var body: some View {
         Button {
-            Haptics.tap()
             showingAll.toggle()
         } label: {
             HStack(spacing: Measure.tight) {
@@ -54,7 +53,7 @@ public struct ShowAllLine: View {
             .padding(.vertical, Measure.tight + 2)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.tap())
         .accessibilityValue(showingAll ? "" : alert?.spoken ?? "")
     }
 }

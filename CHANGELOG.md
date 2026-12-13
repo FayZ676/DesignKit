@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Haptics for every kind of control, so none is left to memory (the table on `Haptics`): `.buttonStyle(.tap())` (`TapButtonStyle`) for any button that isn't glass, `.tap(knocks: false)` for a link whose stack knocks on the push, `.tapsWhenOpened()` for a Menu, `.selectionHaptic(on:)` for a Picker or Toggle.
+- Lint: `.buttonStyle(.plain)` and `.borderless` are errors (they press silently); use `.tap()`.
+
 ## 1.2.0
 
 - `CardPill`: a card-title action's face, its symbol and its word on a glass capsule. `CardButton` wears it, so every card-title action says what it does ("Add friend"). `CardCircle` stays for a menu of more (⋯).

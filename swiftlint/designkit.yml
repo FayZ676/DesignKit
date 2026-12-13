@@ -47,3 +47,8 @@ custom_rules:
     regex: '(\.padding\((\.\w+\s*,\s*)?|spacing:\s*)([7-9]|[1-9][0-9]+)(\.[0-9]+)?\s*[),]'
     message: "Use DesignKit's Measure for gaps between things (tight, near, apart, inset), never a raw number."
     severity: error
+  designkit_silent_button:
+    name: "Tap"
+    regex: '\.buttonStyle\(\s*\.(plain|borderless)\s*\)'
+    message: "Use DesignKit's .buttonStyle(.tap()): it looks the same and knocks on press, as every button must."
+    severity: error

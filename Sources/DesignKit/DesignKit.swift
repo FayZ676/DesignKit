@@ -33,9 +33,9 @@
 ///   that belong together sit `tight`; paired gaps are equal. Check by measuring a screenshot.
 /// - **Fold secondary detail.** A card's extras fold to a summary line (`Dropdown`); an item's own
 ///   settings live on the item's page, not on the card.
-/// - **Everything you tap gives a tap you feel** (`Haptics.tap()`); the styles and components here
-///   do it themselves.
+/// - **Everything you tap gives a tap you feel, once**: each kind of control has one way to knock
+///   (see `Haptics`); the styles and components here do it themselves.
 public enum DesignKit {
     /// Bumped with every change to a rule or a component; see CHANGELOG.md.
-    public static let version = "1.2.0"
+    public static let version = "1.3.0"
 }
