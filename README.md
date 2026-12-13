@@ -21,14 +21,16 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 | Need | Use |
 |---|---|
 | Gaps and shared sizes | `Measure` (`tight`, `near`, `apart`, `inset`…). Never a raw number. |
-| Haptics | `Haptics.tap()`, `.success()`… (Core Haptics, so they play with System Haptics off) |
-| A button | `.buttonStyle(.capsule())` for words, `.round()` for a symbol (`GlassButtonStyle`) |
+| Haptics | Every tap knocks, once: the table on `Haptics` says how for each kind of control. `Haptics.tap()`, `.success()`… (Core Haptics, so they play with System Haptics off) |
+| A button | `.buttonStyle(.capsule())` for words, `.round()` for a symbol (`GlassButtonStyle`); anything else (a row, an avatar, a link) `.tap()`. Never `.plain` or `.borderless`. |
+| A menu, a picker, a toggle | `.tapsWhenOpened()` on a Menu; `.selectionHaptic(on:)` on a Picker or Toggle |
+| A navigation stack | `.tapsOnNavigation(path)`: knocks on a push and on Back |
 | A surface | `.glass(in:)`. Never `glassEffect` directly. |
 | Buttons in a list | `ListButtons` in a section footer |
 | A drop-down | `Dropdown`. Never a button that reveals a row. |
 | A count to step | `CountStepper`. Never a raw `Stepper`. |
 | A row that opens a page | `CardRow`; a chevron on its own: `OpenChevron` |
-| A round button by a card's title | `CardButton` / `CardCircle` |
+| An action by a card's title | `CardButton` (its word in a pill, `CardPill` for a Menu's label); `CardCircle` for a ⋯ menu |
 | A short list's "Show All" | `ShowAllLine` |
 | A count on a corner | `CountBadge` |
 | A page's top bar | `.topBar("Title")`. Never `navigationTitle` directly. |
