@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- `CardPill`: a card-title action's face, its symbol and its word on a glass capsule. `CardButton` wears it, so every card-title action says what it does ("Add friend"). `CardCircle` stays for a menu of more (⋯).
+
 ## 1.1.1
 
 - `Dropdown`: starts collapsed, with a one-line summary at the right of its label.

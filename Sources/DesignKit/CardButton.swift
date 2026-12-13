@@ -1,8 +1,44 @@
 import SwiftUI
 
-/// A round button's face at the end of a card's title: a symbol on its own small glass circle. A
-/// card's ⋯, a section's +, add a friend: one look for all of them. Drawn by hand rather than as a
-/// button style, so a Menu's label can wear it too. Tinted with the app's tint unless given another.
+/// A button's face at the end of a card's title, for an action: its symbol and its word ("Add
+/// friend", "New challenge") on a small glass capsule, so it says what it does. Every card-title
+/// action wears it; only a menu of more (⋯) is a bare symbol (`CardCircle`). Drawn by hand rather
+/// than as a button style, so a Menu's label can wear it too. Tinted with the app's tint.
+public struct CardPill: View {
+    let label: String
+    let symbol: String
+
+    public init(label: String, symbol: String) {
+        self.label = label
+        self.symbol = symbol
+    }
+
+    public var body: some View {
+        Label(label, systemImage: symbol)
+            .font(.subheadline.weight(.semibold))
+            .labelStyle(CardPillLabel())
+            .foregroundStyle(.tint)
+            .lineLimit(1)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 32)
+            .glass(in: Capsule())
+            .contentShape(Capsule())
+    }
+}
+
+private struct CardPillLabel: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 6) {
+            configuration.icon.fontWeight(.bold)
+            configuration.title
+        }
+    }
+}
+
+/// A round button's face at the end of a card's title: a symbol on its own small glass circle, for
+/// a menu of more (a card's ⋯). An action says its word instead (`CardPill`). Drawn by hand rather
+/// than as a button style, so a Menu's label can wear it too. Tinted with the app's tint unless
+/// given another.
 public struct CardCircle: View {
     let symbol: String
     var tint: Color?
@@ -22,7 +58,8 @@ public struct CardCircle: View {
     }
 }
 
-/// A round button at the end of a card's title (`CardCircle`), doing `action` when tapped.
+/// A button at the end of a card's title (`CardPill`: its symbol and its word), doing `action`
+/// when tapped.
 public struct CardButton: View {
     let label: String
     let symbol: String
@@ -39,11 +76,10 @@ public struct CardButton: View {
             Haptics.tap()
             action()
         } label: {
-            CardCircle(symbol: symbol)
+            CardPill(label: label, symbol: symbol)
         }
         .buttonStyle(.plain)
         .cardAccessory()
-        .accessibilityLabel(label)
     }
 }
 
@@ -77,9 +113,20 @@ public struct CountBadge: View {
         HStack {
             Text("Card title").font(.headline)
             Spacer()
-            CardButton(label: "Add", symbol: "plus") {}
+            CardButton(label: "Add friend", symbol: "person.fill.badge.plus") {}
             CardCircle(symbol: "ellipsis", tint: .secondary)
         }
+        HStack {
+            Text("A long card title that wraps").font(.headline)
+            Spacer()
+            CardButton(label: "New challenge", symbol: "plus") {}
+        }
+        HStack {
+            Text("Big text").font(.headline)
+            Spacer()
+            CardButton(label: "Change video", symbol: "pencil") {}
+        }
+        .dynamicTypeSize(.accessibility2)
         HStack { CountBadge(count: 1); CountBadge(count: 12); CountBadge(count: 1_234) }
     }
     .padding()
