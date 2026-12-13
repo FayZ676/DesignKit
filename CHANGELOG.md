@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Back knocks: `tapsOnNavigation(_:fromRoot:)` on a stack knocks on one push and on one pop (Back's button or swipe), from Micro's `tapsOnPush`.
+- `Haptics.tap()` knocks once per touch: a second within 0.12s is dropped, so a button that closes its screen is felt once.
+
 ## 1.3.0
 
 - Haptics for every kind of control, so none is left to memory (the table on `Haptics`): `.buttonStyle(.tap())` (`TapButtonStyle`) for any button that isn't glass, `.tap(knocks: false)` for a link whose stack knocks on the push, `.tapsWhenOpened()` for a Menu, `.selectionHaptic(on:)` for a Picker or Toggle.

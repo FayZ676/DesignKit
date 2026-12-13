@@ -1,4 +1,5 @@
 import CoreHaptics
+import Foundation
 
 /// Every haptic in the app, played through Core Haptics rather than UIKit's feedback generators
 /// (or SwiftUI's `sensoryFeedback`), which iOS drops whenever Settings › Sounds & Haptics ›
@@ -17,13 +18,27 @@ import CoreHaptics
 /// | A button iOS draws (toolbar, menu item, alert, confirmation, context menu) | `Haptics.tap()` first thing in its action |
 /// | A Picker or Toggle | `.selectionHaptic(on:)` |
 /// | DesignKit's own controls (`CardButton`, `ShowAllLine`, `Dropdown`, `CountStepper`) | By themselves |
-/// | A link pushing a screen | The stack, on the push (`.tap(knocks: false)` if the link needs a style): a gesture on the link would take the row's tap |
+/// | A link pushing a screen | The stack, on the push (`tapsOnNavigation`; `.tap(knocks: false)` if the link needs a style): a gesture on the link would take the row's tap |
+/// | Back (the button or the swipe) | The stack, on the pop (`tapsOnNavigation`) |
 ///
 /// Never both: a glass or `.tap` button doesn't call `tap()` in its action too.
 @MainActor
 public enum Haptics {
     /// A button press, a push: a light, soft knock.
-    public static func tap() { play(.init(intensity: 0.5, sharpness: 0.4)) }
+    ///
+    /// Once per touch: a second `tap()` within `once` of the last is dropped, so a button that
+    /// knocks and then closes its screen (which knocks too, `tapsOnNavigation`) is felt once.
+    public static func tap() {
+        let now = Date.now
+        guard now.timeIntervalSince(lastTap) > once else { return }
+        lastTap = now
+        play(.init(intensity: 0.5, sharpness: 0.4))
+    }
+
+    /// Shorter than any two taps a finger can make, longer than one action's knock and the screen
+    /// change it causes.
+    static let once: TimeInterval = 0.12
+    private static var lastTap = Date.distantPast
 
     /// A row clicking into the middle of the wheel, a check landing: firmer and crisp.
     public static func click(_ intensity: Double = 0.7) { play(.init(intensity: intensity, sharpness: 0.8)) }

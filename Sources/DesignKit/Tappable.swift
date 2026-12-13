@@ -37,11 +37,38 @@ extension View {
         simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
     }
 
+    /// Knocks as the stack bound to `path` moves one screen: one pushed on top (a link, which
+    /// can't knock itself without taking a list row's tap) or one taken off (Back, its button or
+    /// its swipe, which is iOS's own). Not on a jump somewhere else, as a notification makes.
+    ///
+    /// `fromRoot` false where the first screen opens its screens with buttons, which knock by
+    /// themselves: then only pushes past the first screen knock. Every pop knocks.
+    ///
+    /// A screen pushed by a link with a destination, outside `path`, isn't seen: give it
+    /// `.onDisappear { Haptics.tap() }` for its Back.
+    public func tapsOnNavigation<Value: Hashable>(_ path: [Value], fromRoot: Bool = true) -> some View {
+        onChange(of: path) { old, new in
+            if new.isOnePush(onto: old), fromRoot || !old.isEmpty { Haptics.tap() }
+            if new.isOnePop(from: old) { Haptics.tap() }
+        }
+    }
+
     /// A choice made in a control iOS draws (a segmented or menu `Picker`, a `Toggle`): a faint
     /// knock (`Haptics.selection()`) each time `value` changes.
     public func selectionHaptic<V: Equatable>(on value: V) -> some View {
         onChange(of: value) { Haptics.selection() }
     }
+}
+
+extension Array where Element: Equatable {
+    /// Whether this path is `old` with one screen pushed on top: not a jump to somewhere else, as a
+    /// notification makes, nor a step back.
+    public func isOnePush(onto old: [Element]) -> Bool {
+        count == old.count + 1 && Array(prefix(old.count)) == old
+    }
+
+    /// Whether this path is `old` with its top screen taken off: Back.
+    public func isOnePop(from old: [Element]) -> Bool { old.isOnePush(onto: self) }
 }
 
 #Preview("Tappable") {
