@@ -22,11 +22,13 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 |---|---|
 | Gaps and shared sizes | `Measure` (`tight`, `near`, `apart`, `inset`…). Never a raw number. |
 | Haptics | Every tap knocks, once: the table on `Haptics` says how for each kind of control. `Haptics.tap()`, `.success()`… (Core Haptics, so they play with System Haptics off) |
-| A button | `.buttonStyle(.capsule())` for words, `.round()` for a symbol (`GlassButtonStyle`); anything else (a row, an avatar, a link) `.tap()`. Never `.plain` or `.borderless`. |
+| A button | `.buttonStyle(.capsule())` for words, `.round()` for a symbol (`GlassButtonStyle`), `.rowRound()` for one inside a List row; anything else (a row, an avatar, a link) `.tap()`. Never `.plain` or `.borderless`. |
 | A menu, a picker, a toggle | `.tapsWhenOpened()` on a Menu; `.selectionHaptic(on:)` on a Picker or Toggle |
 | A navigation stack | `.tapsOnNavigation(path)`: knocks on a push and on Back |
 | A surface | `.glass(in:)`. Never `glassEffect` directly. |
 | Buttons in a list | `ListButtons` in a section footer |
+| Paste | Apple's `PasteButton` with `.labelStyle(.titleAndIcon)` and `.buttonBorderShape(.capsule)`: the only paste without the "Allow Paste" prompt, so it isn't restyled |
+| An action at the foot of a page (Feedback, Terms, Privacy) | `.buttonStyle(.quietLink)`: grey, the word underlined |
 | A drop-down | `Dropdown`. Never a button that reveals a row. |
 | A count to step | `CountStepper`. Never a raw `Stepper`. |
 | A row that opens a page | `CardRow`; a chevron on its own: `OpenChevron` |
@@ -38,6 +40,7 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 | A note that explains (a footer, an instruction) | `InfoNote`; `prominence: .instruction` for a screen's instruction |
 | A page about one thing | `PageHeader`: picture and name side by side |
 | An error | `Problem` + `ProblemText`. Never an error's own text. |
+| A tap that didn't happen, and why; "Copied" | `.toast($message)`: fades on its own |
 | Waiting | `.loadingPlaceholder()`, `.updating(_:)` |
 
 Components use the environment's tint (`.tint(...)` at the app's root) as the accent.
@@ -111,6 +114,19 @@ with `ENABLE_USER_SCRIPT_SANDBOXING: NO` on the target. The app's `.swiftlint.ym
 ## Edit it alongside an app
 
 Point the app at a local checkout (XcodeGen: `path: ../DesignKit` in place of `url`), make the change with its previews, then tag a new version and point the app back at the URL.
+
+## App icons
+
+An app icon is Apple's layered format: an Icon Composer `.icon` file (Apple's "App icons" HIG and "Creating your app icon using Icon Composer"). iOS adds the Liquid Glass depth, so the app draws only flat layers.
+
+- **Flat layers.** Crisp, solid shapes. No painted shadows, highlights, blurs or glows: iOS adds those.
+- **Structure.** A background fill and up to four foreground groups, back to front, on a 1024×1024 canvas.
+- **Few, big shapes.** Glass glints on every edge, so small holes, thin parts and fine detail turn to noise at home-screen size. Turn translucency off for solid glass; it reads better. No photos or detailed illustration.
+- **A light symbol on a strong colour** stands out most.
+- **One file, every look.** Light, dark and tinted come from the same `.icon`; check all three.
+- **Preview from the command line.** `ictool` (inside Icon Composer.app) renders any appearance from the file, so versions can be compared without installing.
+
+How the app writes its `.icon` (by hand in Icon Composer, or a script) is the app's own.
 
 ## Versions
 

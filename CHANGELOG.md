@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+- `.rowRound()` (`RowRoundButtonStyle`): a round button inside a List row is a grey disc, not glass. A row clipped `.round()`'s shadow to a grey patch at the card's edge (#3).
+- `.buttonStyle(.quietLink)` (`QuietLinkButtonStyle`): an action at the foot of a page, grey with its word underlined (#2).
+- `.toast($message)`: a short message on glass that fades after two seconds, read out by VoiceOver, from Micro's stopgap (#7). One app uses it so far; added ahead of a second, at the owner's call.
+- README: "App icons", the rules for Apple's layered `.icon` format (#4).
+- Rule: to paste, Apple's `PasteButton` with `.labelStyle(.titleAndIcon)` and `.buttonBorderShape(.capsule)`, not restyled (#5).
+
 ## 1.4.0
 
 - `InfoNote`: a quiet line with an info mark, for a section's footer, a note outside a List, or (`prominence: .instruction`) a screen's instruction at body size (#6). `PageIntro` is now built on it.

@@ -43,7 +43,7 @@ public struct GlassButtonStyle<S: Shape>: ButtonStyle {
 }
 
 extension ButtonStyle where Self == GlassButtonStyle<Circle> {
-    /// A symbol's button: a disc of glass.
+    /// A symbol's button: a disc of glass. Inside a List row, use `.rowRound()`: a row clips glass.
     public static func round(tint: Color? = nil) -> Self { .init(shape: Circle(), tint: tint) }
 }
 

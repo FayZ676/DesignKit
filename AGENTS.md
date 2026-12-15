@@ -10,6 +10,8 @@ You're building UI in an app that uses DesignKit, or changing DesignKit itself. 
    - **Yes → a gap in DesignKit.** Go to "Filing a gap".
 3. **Never patch a DesignKit component from outside** (padding, colours, fonts layered on to change its look). If it's wrong, that's a gap.
 
+An app icon follows the "App icons" rules in DesignKit's README.
+
 ## Filing a gap
 
 1. Search DesignKit's open issues labelled `gap`; reuse one that matches.
