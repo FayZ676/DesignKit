@@ -37,5 +37,5 @@
 ///   (see `Haptics`); the styles and components here do it themselves.
 public enum DesignKit {
     /// Bumped with every change to a rule or a component; see CHANGELOG.md.
-    public static let version = "1.3.1"
+    public static let version = "1.4.0"
 }

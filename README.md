@@ -35,6 +35,7 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 | A count on a corner | `CountBadge` |
 | A page's top bar | `.topBar("Title")`. Never `navigationTitle` directly. |
 | A page's intro | `PageIntro`: one short sentence |
+| A note that explains (a footer, an instruction) | `InfoNote`; `prominence: .instruction` for a screen's instruction |
 | A page about one thing | `PageHeader`: picture and name side by side |
 | An error | `Problem` + `ProblemText`. Never an error's own text. |
 | Waiting | `.loadingPlaceholder()`, `.updating(_:)` |

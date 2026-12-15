@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- `InfoNote`: a quiet line with an info mark, for a section's footer, a note outside a List, or (`prominence: .instruction`) a screen's instruction at body size (#6). `PageIntro` is now built on it.
+
 ## 1.3.1
 
 - Back knocks: `tapsOnNavigation(_:fromRoot:)` on a stack knocks on one push and on one pop (Back's button or swipe), from Micro's `tapsOnPush`.

@@ -17,10 +17,10 @@ extension View {
     }
 }
 
-/// One short sentence at the top of a page saying what it's for, with an info mark: quiet, like a
+/// One short sentence at the top of a page saying what it's for: an `InfoNote`, quiet like a
 /// section's footer (it explains, the rows are the page), lined up like every section label (Apple's
 /// default indent). It's a section label itself, not a row: a row's rounded corner would clip the mark.
-/// Keep it to one short sentence.
+/// Keep it to one short sentence. Anywhere else (a footer, outside a List), use `InfoNote`.
 public struct PageIntro: View {
     let text: String
     public init(_ text: String) { self.text = text }
@@ -28,13 +28,7 @@ public struct PageIntro: View {
     public var body: some View {
         Section {
         } header: {
-            HStack(alignment: .firstTextBaseline, spacing: Measure.tight) {
-                Image(systemName: "info.circle").accessibilityHidden(true)
-                Text(text)
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            .textCase(nil)
+            InfoNote(text, font: .subheadline)
         }
         .listSectionSpacing(Measure.near)
     }
