@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- `Haptics.onTap`: runs with every `Haptics.tap()`, for an app whose buttons are heard too. Set it once, as the app starts; DesignKit makes no sound itself.
+
 ## 1.5.0
 
 - `.rowRound()` (`RowRoundButtonStyle`): a round button inside a List row is a grey disc, not glass. A row clipped `.round()`'s shadow to a grey patch at the card's edge (#3).

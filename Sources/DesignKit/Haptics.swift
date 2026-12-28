@@ -33,7 +33,12 @@ public enum Haptics {
         guard now.timeIntervalSince(lastTap) > once else { return }
         lastTap = now
         play(.init(intensity: 0.5, sharpness: 0.4))
+        onTap?()
     }
+
+    /// Runs with every `tap()`, for an app whose buttons are heard too: set it once, as the app starts.
+    /// DesignKit makes no sound itself.
+    public static var onTap: (@MainActor () -> Void)?
 
     /// Shorter than any two taps a finger can make, longer than one action's knock and the screen
     /// change it causes.

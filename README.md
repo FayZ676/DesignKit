@@ -21,7 +21,7 @@ The rules that belong to no single component are on `DesignKit` itself (`Sources
 | Need | Use |
 |---|---|
 | Gaps and shared sizes | `Measure` (`tight`, `near`, `apart`, `inset`…). Never a raw number. |
-| Haptics | Every tap knocks, once: the table on `Haptics` says how for each kind of control. `Haptics.tap()`, `.success()`… (Core Haptics, so they play with System Haptics off) |
+| Haptics | Every tap knocks, once: the table on `Haptics` says how for each kind of control. `Haptics.tap()`, `.success()`… (Core Haptics, so they play with System Haptics off). `Haptics.onTap` adds an app's own sound to every tap |
 | A button | `.buttonStyle(.capsule())` for words, `.round()` for a symbol (`GlassButtonStyle`), `.rowRound()` for one inside a List row; anything else (a row, an avatar, a link) `.tap()`. Never `.plain` or `.borderless`. |
 | A menu, a picker, a toggle | `.tapsWhenOpened()` on a Menu; `.selectionHaptic(on:)` on a Picker or Toggle |
 | A navigation stack | `.tapsOnNavigation(path)`: knocks on a push and on Back |
